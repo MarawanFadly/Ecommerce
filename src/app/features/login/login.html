@@ -1,0 +1,109 @@
+<!-- Loading Spinner -->
+
+@if(isLoading){
+
+<div class="flex justify-center items-center h-screen bg-gray-200 opacity-90">
+  <!-- <div
+    class="loader h-32 w-32 border-b-2 border-t-2 rounded-full border-teal-600"
+  ></div> -->
+
+<app-cart-loader></app-cart-loader>
+</div>
+
+} @else {
+
+<!-- Login form  -->
+
+<form
+  [formGroup]="LoginForm"
+  (ngSubmit)="SubmitData()"
+  class="mx-auto p-10 mt-8 w-[70%] bg-gray-200 mb-10 rounded-md shadow-xl/30 fill-white drop-shadow-xl/50"
+>
+  <h1 class="capitalize text-2xl text-green-900 text-center font-bold">
+    login form
+  </h1>
+
+  <!-- Email field-->
+
+  <!-- Email -->
+  <div class="relative">
+    <input
+      formControlName="email"
+      type="email"
+      id="Usermail"
+      class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+      placeholder=" "
+    />
+    <label
+      for="Usermail"
+      class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+      >Email</label
+    >
+  </div>
+
+  <!-- Email Error Handling -->
+
+  @if (LoginForm.get('email')?.errors && LoginForm.get('email')?.touched){
+  @if(LoginForm.get('email')?.errors?.['required']) {
+
+  <div class="text-red-600 bg-red-200 rounded-md p-3 mt-3">
+    Email is required
+  </div>
+  } @else if(LoginForm.get('email')?.getError?.('email')) {
+  <div class="text-red-600">Enter a valid email</div>
+  } }
+
+  <!-- Password field-->
+
+  <div class="relative">
+    <input
+      formControlName="password"
+      type="password"
+      id="Userpassword"
+      class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+      placeholder=" "
+    />
+    <label
+      for="Userpassword"
+      class="capitalize absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+    >
+      password</label
+    >
+  </div>
+
+  <!-- Password Error Handling -->
+
+  @if (LoginForm.get('password')?.errors && LoginForm.get('password')?.touched){
+  @if(LoginForm.get('password')?.getError('required')) {
+
+  <div class="text-red-600 bg-red-200 rounded-md p-3 mt-3">
+    Password is required
+  </div>
+  } @if(LoginForm.get('password')?.getError?.('pattern')) {
+  <div class="text-red-500">Enter a valid password</div>
+  } }
+
+  <p
+    routerLink="/resetPassword"
+    class="text-black hover:text-blue-900 underline"
+  >
+    Forget Password?
+  </p>
+
+  <!-- Submit Button -->
+  <div class="mt-10">
+    @if((LoginForm.get('password')?.getError('required'))||(LoginForm.get('email')?.errors?.['required']))
+    {
+    <button disabled class="btn-register cursor-not-allowed">Submit</button>
+    } @else {
+
+    <button [disabled]="isLoading" class="btn-register cursor-pointer">
+      @if(isLoading){
+      <p>loading...<i class="fas fa-spinner fa-spin ms-2"></i></p>
+      } @else{ Submit }
+    </button>
+
+    }
+  </div>
+</form>
+}

@@ -1,0 +1,152 @@
+<nav class="bg-emerald-600 border-gray-200 dark:bg-gray-900">
+  <div class="flex flex-wrap items-center justify-between">
+    <!-- Navbar Logo -->
+
+    <i
+      class="fa-solid fa-cart-shopping text-white fa-2xl mx-3"
+      style="color: black"
+    ></i>
+    <div class="text-3xl text-black font-bold mx-3">
+      <a routerLink="/login"> FreshCart </a>
+    </div>
+
+    <div class="hidden w-full grow md:flex md:w-1/2 p-8" id="navbar-default">
+      <ul
+        class="font-medium flex flex-col p-4 md:mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-green-600 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-gray-200"
+      >
+        <!-- Home Button -->
+        <li>
+          <a
+            routerLink="/home"
+            routerLinkActive="text-white bg-red-800"
+            class="text-white capitalize font-bold block bg-blue-700 px-4 py-4 rounded-sm hover:text-red-700 md:bg-transparent"
+            aria-current="page"
+            >home
+          </a>
+        </li>
+
+        <!-- Products Button -->
+
+        <li>
+          <a
+            routerLink="/products"
+            routerLinkActive="text-white bg-red-800"
+            class="capitalize font-bold block md:text-white px-4 py-4 rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+            >products
+          </a>
+        </li>
+
+        <!-- Brands Button -->
+
+        <li>
+          <a
+            routerLink="/brands"
+            routerLinkActive="text-white bg-red-800"
+            class="capitalize font-bold block md:text-white px-4 py-4 rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+            >brands</a
+          >
+        </li>
+
+        <!-- Categories Button -->
+
+        <li>
+          <a
+            routerLink="/categories"
+            routerLinkActive="text-white bg-red-800"
+            class="capitalize font-bold block px-4 py-4 md:text-white rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+            >categories</a
+          >
+        </li>
+
+        @if(isLoggedIn){
+
+        <!-- Cart Button -->
+
+        <li>
+          <a
+            routerLink="/cart"
+            class="capitalize font-bold block px-4 py-4 md:text-white rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+          >
+            <button
+              type="button"
+              class="relative inline-flex items-center p-3 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            >
+              <i class="fa fa-solid fa-cart-shopping"></i>
+              <span class="sr-only">Notifications</span>
+              <div
+                class="absolute inline-flex items-center justify-center w-6 h-6 text-xs font-bold text-white bg-red-500 border-2 border-white rounded-full -top-2 -end-2 dark:border-gray-900"
+              >
+                {{ cartNumber }}
+              </div>
+            </button>
+          </a>
+        </li>
+
+        }
+
+        <div class="flex w-1/2 mx-auto">
+          <li class="m-auto flex justify-end mx-20">
+            <a
+              class="capitalize font-bold py-1 px-1 text-gray-900 rounded-sm"
+              aria-current="page"
+              ><i class="fab fa-facebook"></i>
+            </a>
+            <a
+              class="capitalize font-bold py-1 px-1 text-gray-900 rounded-sm"
+              aria-current="page"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              class="capitalize font-bold py-1 px-1 text-gray-900 rounded-sm"
+              aria-current="page"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a
+              class="capitalize font-bold py-1 px-1 text-gray-900 rounded-sm"
+              aria-current="page"
+              ><i class="fab fa-twitter"></i
+            ></a>
+          </li>
+
+          @if(!isLoggedIn){
+
+          <!-- Login Button -->
+
+          <li>
+            <a
+              routerLink="/login"
+              routerLinkActive="text-white bg-red-800"
+              class="capitalize font-bold block py-2 px-4 py-4 md:text-white rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+              >login</a
+            >
+          </li>
+
+          <!-- Register Button -->
+
+          <li>
+            <a
+              routerLink="/signUp"
+              routerLinkActive="text-white bg-red-800"
+              class="capitalize font-bold block py-2 px-4 py-4 md:text-white rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+              >register
+            </a>
+          </li>
+
+          } @if(isLoggedIn) {
+
+          <!-- Logout Button -->
+          <li>
+            <a
+              (click)="signout()"
+              routerLink="/signout"
+              routerLinkActive="text-white bg-red-800"
+              class="capitalize font-bold block py-2 px-4 py-4 md:text-white rounded-sm hover:bg-gray-100 hover:text-red-400 md:hover:bg-transparent md:border-0 md:hover:text-red-700"
+              >Logout
+            </a>
+          </li>
+          }
+        </div>
+      </ul>
+    </div>
+  </div>
+</nav>

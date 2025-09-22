@@ -1,0 +1,45 @@
+<div class="bg-green-800 italic w-full text-center p-5">
+  <h2 class="text-4xl text-white font-bold">
+    <i class="fa-regular fa-headphones" style="color: white"></i>
+    Shop popular products
+    <i class="fa-regular fa-headphones" style="color: white"></i>
+ </h2>
+
+    <!-- Search Products -->
+    <div class="my-5 w-[50%] mx-auto">
+      <input
+        [(ngModel)]='inputSearchText'
+        class="w-full border border-gray-300 rounded-xl"
+        type="text"
+        placeholder="Search products..."
+      />
+    </div>
+ 
+</div>
+
+<div
+  class="bg-green-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-5 mx-auto"
+>
+  @if(isLoading){ @for (item of
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; track $index) {
+
+  <div>
+    <div class="h-90 animate-pulse bg-gray-400 rounded"></div>
+    <div class="h-4 w-20 bg-gray-400 mt-2"></div>
+    <div class="h-4 w-40 bg-gray-400 mt-2"></div>
+  </div>
+
+  } } 
+  
+  @else
+  { @for (data of dataList() | search :  inputSearchText; track $index){
+
+  <div
+    class="md:grid-cols-3 lg:grid-cols-4 pt-5 container w-[90%] ms-auto mx-auto mb-20"
+  >
+    <app-card [productData]="data" />
+  </div>
+  } }
+</div>
+
+<img src="/images/img2.avif" class="w-full cursor-pointer" />

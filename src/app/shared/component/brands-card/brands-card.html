@@ -1,0 +1,20 @@
+<div
+  class="overflow-hidden group/card m-3 bg-slate-400 border border-gray-400 hover:border-gray-400 hover:bg-red-200 cursor-pointer rounded-md p-5 my-3 mx-auto mb-20"
+>
+  <div [routerLink]="['/brands', brandsData?.id]">
+    <div>
+      <img
+        [src]="brandsData?.image"
+        class="w-auto mx-auto h-auto rounded-md mb-5"
+      />
+      <h3 class="text-green-700 capitalize font-bold text-center text-lg">
+        {{ brandsData?.name | uppercase }}
+      </h3>
+     
+    </div>
+  </div>
+
+  <button class="btn-brand translate-y-[150%] group-hover/card:translate-y-0 transition-all duration-300">
+    Add to cart
+  </button>
+</div>

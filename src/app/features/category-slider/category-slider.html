@@ -1,0 +1,10 @@
+<owl-carousel-o [options]="customOptions">
+
+    @for (slide of slidesStore(); track slide.id) {
+      <ng-template carouselSlide [id]="slide._id">
+        <img [src]="slide.image" alt="slide.name" class="h-[200px] mt-5" >
+    <div class="text-center italic">{{ slide.name }}</div> 
+    </ng-template>
+    }
+
+  </owl-carousel-o>

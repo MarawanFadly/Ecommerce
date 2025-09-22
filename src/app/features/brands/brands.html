@@ -1,0 +1,33 @@
+
+  <img src="/images/img6.avif" class="w-full cursor-pointer"/>
+
+<div class="bg-indigo-100 italic w-full text-center p-5">
+  <h2 class="text-4xl text-green-800 font-bold">
+    <i class="fa fa-heart" style="color:green"></i>
+    Shop popular brands
+    <i class="fa fa-heart" style="color:green"></i>
+</h2>
+</div>
+
+<div class=" bg-indigo-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-5 mx-auto">
+  @if(isLoading){ @for (item of
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; track $index){
+
+  <div class="">
+    <div class="h-90 animate-pulse bg-gray-400 rounded"></div>
+    <div class="h-4 w-20 bg-gray-400 mt-2"></div>
+    <div class="h-4 w-40 bg-gray-400 mt-2"></div>
+  </div>
+
+  } } @else{ @for (data of BrandsdataList(); track $index){
+  <div
+    class="md:grid-cols-3 lg:grid-cols-4 pt-5 container w-[90%] ms-auto mx-auto"
+  >
+    <app-brands-card [brandsData]="data" />
+  </div>
+  } }
+</div>
+
+  <img src="/images/img7.avif" class="w-full cursor-pointer"/>
+
+

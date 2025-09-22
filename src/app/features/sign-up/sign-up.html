@@ -1,0 +1,156 @@
+
+
+
+<section class="bg-gray-200 signUp p-4 my-10 border border-rounded-md shadow border-gray-50 w-[70%] mx-auto">
+  <h1 class="text-2xl text-green-900 text-center font-bold">Register Now</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="submitData()">
+
+
+    <!-- Name -->
+    <div class="relative">
+      <input
+        formControlName="name"
+        type="text"
+        id="Username"
+        class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+        placeholder=" "/>
+      
+        <label
+        for="Username"
+        class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+        >Name</label>
+
+      <!-- Name Error Handling -->
+
+      @if (registerForm.get('name')?.errors &&
+      registerForm.get('name')?.touched){
+      @if(registerForm.get('name')?.errors?.['required']) {
+
+      <div class="text-red-600">Name is required</div>
+      } @else if(registerForm.get('name')?.errors?.['minlength']){
+      <div class="text-red-600">Minlength is less than 2</div>
+
+      } @else if(registerForm.get('name')?.errors?.['maxlength']){
+      <div class="text-red-600">Maxlength is higher than 20</div>
+      } }
+    </div>
+    <!-- Email -->
+    <div class="relative">
+      <input
+        formControlName="email"
+        type="email"
+        id="Usermail"
+        class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+        placeholder=" "
+      />
+      <label
+        for="Usermail"
+        class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+        >Email</label
+      >
+    </div>
+
+    <!-- Email Error Handling -->
+
+    @if (registerForm.get('email')?.errors &&
+    registerForm.get('email')?.touched){
+    @if(registerForm.get('email')?.errors?.['required']) {
+
+    <div class="text-red-600">Email is required</div>
+    } @else if(registerForm.get('email')?.getError?.('email')) {
+    <div class="text-red-600">Enter a valid email</div>
+    } }
+
+    <!-- Password -->
+
+    <div class="relative">
+      <input
+        formControlName="password"
+        type="password"
+        id="Userpassword"
+        class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+        placeholder=" "
+      />
+      <label
+        for="Userpassword"
+        class="capitalize absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+        password</label>
+    </div>
+
+    <!-- Password Error Handling -->
+
+    @if (registerForm.get('password')?.errors &&
+    registerForm.get('password')?.touched){
+    @if(registerForm.get('password')?.getError('required')) {
+
+    <div class="text-red-500">Password is required</div>
+    } @if(registerForm.get('password')?.getError?.('pattern')) {
+    <div class="text-red-500">Enter a valid password</div>
+    } }
+
+    <!-- rePassword -->
+
+    <div class="relative">
+      <input
+        formControlName="rePassword"
+        type="password"
+        id="repassword"
+        class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+        placeholder=" "
+      />
+      <label
+        for="repassword"
+        class="capitalize absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+        >confirm password</label
+      >
+    </div>
+
+    <!-- Repassword Error Handling -->
+
+    @if(registerForm.getError('mismatch') &&
+    registerForm.get('rePassword')?.touched){
+    <div class="text-red-500">passwords do not match</div>
+    }
+
+    <!-- Phone -->
+
+    <div class="relative">
+      <input
+        formControlName="phone"
+        type="tel"
+        id="Userphone"
+        class="block rounded-t-lg mt-5 px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+        placeholder=" "
+      />
+      <label
+        for="Userphone"
+        class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+        >Phone</label
+      >
+    </div>
+
+    <!-- Phone Error Handling -->
+
+    @if (registerForm.get('phone')?.errors &&
+    registerForm.get('phone')?.touched){
+    @if(registerForm.get('phone')?.errors?.['required']) {
+
+    <div class="text-red-500">Phone Num is required</div>
+    } @else if(registerForm.get('phone')?.getError?.('pattern')) {
+    <div class="text-red-500">Enter a valid phone number</div>
+    } }
+
+    <p class="text-red-800">{{ errorMsg }}</p>
+
+    <div class="mt-10">
+      <button [disabled]="registerForm.invalid" class="btn-register cursor-pointer">
+        Register 
+        @if(isLoading)
+        {
+        <i class="fas fa-spinner"></i>
+        }
+      </button>
+    </div>
+  </form>
+</section>
